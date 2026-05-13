@@ -1,19 +1,17 @@
 #!/usr/bin/env bash
 # Build script for Render deployment
-# This builds the frontend and copies it into the backend's public folder
-
 set -e
 
 echo "=== Installing backend dependencies ==="
 cd backend
-npm install
+npm install --production
 
-echo "=== Installing frontend dependencies ==="
+echo "=== Installing frontend dependencies (including devDeps for build) ==="
 cd ../frontend
-npm install
+npm install --include=dev
 
 echo "=== Building frontend ==="
-npm run build
+npx vite build
 
 echo "=== Copying frontend build to backend/public ==="
 rm -rf ../backend/public
